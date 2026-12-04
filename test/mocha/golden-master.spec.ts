@@ -4,21 +4,21 @@ import { execFileSync } from 'child_process';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
-// Golden master : compare la sortie à une référence conforme aux exigences.
+// Golden master: compares the output to a reference that complies with the requirements.
 
-function verifier(fichier: string, actuel: string) {
-  const chemin = join('test', 'mocha', 'fixtures', fichier);
-  expect(actuel).to.equal(readFileSync(chemin, 'utf-8'));
+function verifyAgainstFixture(fileName: string, actual: string) {
+  const fixturePath = join('test', 'mocha', 'fixtures', fileName);
+  expect(actual).to.equal(readFileSync(fixturePath, 'utf-8'));
 }
 
 describe('Gilded Rose - golden master', () => {
-  it('texttest sur 30 jours', function () {
+  it('texttest over 30 days', function () {
     this.timeout(30000);
-    const sortie = execFileSync(
+    const output = execFileSync(
       process.execPath,
       ['-r', 'ts-node/register', 'test/golden-master-text-test.ts', '30'],
       { encoding: 'utf-8' },
     );
-    verifier('texttest-30-jours.txt', sortie);
+    verifyAgainstFixture('texttest-30-days.txt', output);
   });
 });

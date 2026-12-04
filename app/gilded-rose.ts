@@ -10,15 +10,89 @@ export class Item {
   }
 }
 
+const AGED_BRIE = 'Aged Brie';
+const BACKSTAGE_PASS = 'Backstage passes to a TAFKAL80ETC concert';
+const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+const CONJURED_PREFIX = 'Conjured';
+
 const MIN_QUALITY = 0;
 const MAX_QUALITY = 50;
-const QUALITY_STEP = 1;
-const DAY_STEP = 1;
-const CONJURED_PREFIX = 'Conjured';
-const CONJURED_DEGRADATION_FACTOR = 2;
 const SELL_BY_DATE = 0;
-const BACKSTAGE_FIRST_BONUS_THRESHOLD = 11;
-const BACKSTAGE_SECOND_BONUS_THRESHOLD = 6;
+const DAYS_PER_UPDATE = 1;
+
+const QUALITY_STEP = 1;
+const EXPIRED_FACTOR = 2;
+const CONJURED_FACTOR = 2;
+
+// Ordered from nearest to farthest: the first tier reached applies
+const BACKSTAGE_TIERS = [
+  { maxDaysLeft: 5, increase: 3 },
+  { maxDaysLeft: 10, increase: 2 },
+];
+
+type ItemState = Readonly<Pick<Item, 'sellIn' | 'quality'>>;
+
+// A quality already out of bounds is not brought back into range
+function increaseQuality(quality: number, amount: number): number {
+  return quality < MAX_QUALITY ? Math.min(MAX_QUALITY, quality + amount) : quality;
+}
+
+function decreaseQuality(quality: number, amount: number): number {
+  return quality > MIN_QUALITY ? Math.max(MIN_QUALITY, quality - amount) : quality;
+}
+
+function isExpired(sellIn: number): boolean {
+  return sellIn < SELL_BY_DATE;
+}
+
+function expirationFactor(sellIn: number): number {
+  return isExpired(sellIn) ? EXPIRED_FACTOR : 1;
+}
+
+function isConjured(name: string): boolean {
+  return name.indexOf(CONJURED_PREFIX) === 0;
+}
+
+function backstageIncrease(daysLeft: number): number {
+  const reachedTiers = BACKSTAGE_TIERS.filter(tier => daysLeft <= tier.maxDaysLeft);
+  return reachedTiers.length > 0 ? reachedTiers[0].increase : QUALITY_STEP;
+}
+
+function nextAgedBrie({ sellIn, quality }: ItemState): ItemState {
+  const nextSellIn = sellIn - DAYS_PER_UPDATE;
+  const increase = QUALITY_STEP * expirationFactor(nextSellIn);
+  return { sellIn: nextSellIn, quality: increaseQuality(quality, increase) };
+}
+
+function nextBackstagePass({ sellIn, quality }: ItemState): ItemState {
+  const nextSellIn = sellIn - DAYS_PER_UPDATE;
+  const nextQuality = isExpired(nextSellIn)
+    ? MIN_QUALITY
+    : increaseQuality(quality, backstageIncrease(sellIn));
+  return { sellIn: nextSellIn, quality: nextQuality };
+}
+
+function nextDegradingItem({ sellIn, quality }: ItemState, baseDecrease: number): ItemState {
+  const nextSellIn = sellIn - DAYS_PER_UPDATE;
+  const decrease = baseDecrease * expirationFactor(nextSellIn);
+  return { sellIn: nextSellIn, quality: decreaseQuality(quality, decrease) };
+}
+
+function nextState(item: Readonly<Item>): ItemState {
+  switch (item.name) {
+    case SULFURAS:
+      return { sellIn: item.sellIn, quality: item.quality };
+    case AGED_BRIE:
+      return nextAgedBrie(item);
+    case BACKSTAGE_PASS:
+      return nextBackstagePass(item);
+    default:
+      return nextDegradingItem(
+        item,
+        isConjured(item.name) ? QUALITY_STEP * CONJURED_FACTOR : QUALITY_STEP,
+      );
+  }
+}
 
 export class GildedRose {
   items: Array<Item>;
@@ -27,59 +101,13 @@ export class GildedRose {
     this.items = items;
   }
 
+  // Mutates items in place: the Item class and items property must not be altered
   updateQuality() {
-    for (let i = 0; i < this.items.length; i++) {
-      if (this.items[i].name != 'Aged Brie' && this.items[i].name != 'Backstage passes to a TAFKAL80ETC concert') {
-        if (this.items[i].quality > MIN_QUALITY) {
-          if (this.items[i].name != 'Sulfuras, Hand of Ragnaros') {
-            this.degrade(this.items[i])
-          }
-        }
-      } else {
-        if (this.items[i].quality < MAX_QUALITY) {
-          this.items[i].quality = this.items[i].quality + QUALITY_STEP
-          if (this.items[i].name == 'Backstage passes to a TAFKAL80ETC concert') {
-            if (this.items[i].sellIn < BACKSTAGE_FIRST_BONUS_THRESHOLD) {
-              if (this.items[i].quality < MAX_QUALITY) {
-                this.items[i].quality = this.items[i].quality + QUALITY_STEP
-              }
-            }
-            if (this.items[i].sellIn < BACKSTAGE_SECOND_BONUS_THRESHOLD) {
-              if (this.items[i].quality < MAX_QUALITY) {
-                this.items[i].quality = this.items[i].quality + QUALITY_STEP
-              }
-            }
-          }
-        }
-      }
-      if (this.items[i].name != 'Sulfuras, Hand of Ragnaros') {
-        this.items[i].sellIn = this.items[i].sellIn - DAY_STEP;
-      }
-      if (this.items[i].sellIn < SELL_BY_DATE) {
-        if (this.items[i].name != 'Aged Brie') {
-          if (this.items[i].name != 'Backstage passes to a TAFKAL80ETC concert') {
-            if (this.items[i].quality > MIN_QUALITY) {
-              if (this.items[i].name != 'Sulfuras, Hand of Ragnaros') {
-                this.degrade(this.items[i])
-              }
-            }
-          } else {
-            this.items[i].quality = this.items[i].quality - this.items[i].quality
-          }
-        } else {
-          if (this.items[i].quality < MAX_QUALITY) {
-            this.items[i].quality = this.items[i].quality + QUALITY_STEP
-          }
-        }
-      }
-    }
-
+    this.items.forEach(item => {
+      const { sellIn, quality } = nextState(item);
+      item.sellIn = sellIn;
+      item.quality = quality;
+    });
     return this.items;
-  }
-
-  private degrade(item: Item) {
-    const isConjured = item.name.indexOf(CONJURED_PREFIX) === 0;
-    const step = isConjured ? QUALITY_STEP * CONJURED_DEGRADATION_FACTOR : QUALITY_STEP;
-    item.quality = Math.max(MIN_QUALITY, item.quality - step);
   }
 }

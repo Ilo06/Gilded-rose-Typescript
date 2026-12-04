@@ -2,8 +2,8 @@ import { expect } from 'chai';
 import { describe, it } from 'mocha';
 import { Item, GildedRose } from '@/gilded-rose';
 
-// Tests de spécification : ils décrivent ce que le code DOIT faire selon les exigences Gilded Rose.
-// Les qualités hors bornes (< 0, > 50, ou Sulfuras différent de 80) sont des états invalides non spécifiés.
+// Specification tests: they describe what the code MUST do according to the Gilded Rose requirements.
+// Out-of-range qualities (< 0, > 50, or Sulfuras other than 80) are unspecified invalid states.
 
 const BRIE = 'Aged Brie';
 const PASS = 'Backstage passes to a TAFKAL80ETC concert';
@@ -11,21 +11,21 @@ const SULFURAS = 'Sulfuras, Hand of Ragnaros';
 const NORMAL = 'Elixir of the Mongoose';
 const CONJURED = 'Conjured Mana Cake';
 
-type Cas = [sellIn: number, quality: number, sellInApres: number, qualityApres: number];
+type Case = [sellIn: number, quality: number, expectedSellIn: number, expectedQuality: number];
 
-function verifierCas(titre: string, name: string, cas: Cas[]) {
-  describe(titre, () => {
-    cas.forEach(([sellIn, quality, s, q]) => {
-      it(`(sellIn ${sellIn}, quality ${quality}) -> (${s}, ${q})`, () => {
+function verifyCases(title: string, name: string, cases: Case[]) {
+  describe(title, () => {
+    cases.forEach(([sellIn, quality, expectedSellIn, expectedQuality]) => {
+      it(`(sellIn ${sellIn}, quality ${quality}) -> (${expectedSellIn}, ${expectedQuality})`, () => {
         const [item] = new GildedRose([new Item(name, sellIn, quality)]).updateQuality();
-        expect(item).to.include({ name, sellIn: s, quality: q });
+        expect(item).to.include({ name, sellIn: expectedSellIn, quality: expectedQuality });
       });
     });
   });
 }
 
-describe('Gilded Rose - spécification', () => {
-  verifierCas('article normal', NORMAL, [
+describe('Gilded Rose - specification', () => {
+  verifyCases('normal item', NORMAL, [
     [10, 20, 9, 19],
     [1, 20, 0, 19],
     [0, 20, -1, 18],
@@ -36,7 +36,7 @@ describe('Gilded Rose - spécification', () => {
     [0, 0, -1, 0],
   ]);
 
-  verifierCas('Aged Brie', BRIE, [
+  verifyCases('Aged Brie', BRIE, [
     [2, 0, 1, 1],
     [1, 10, 0, 11],
     [0, 10, -1, 12],
@@ -47,7 +47,7 @@ describe('Gilded Rose - spécification', () => {
     [0, 50, -1, 50],
   ]);
 
-  verifierCas('Backstage passes', PASS, [
+  verifyCases('Backstage passes', PASS, [
     [15, 20, 14, 21],
     [11, 20, 10, 21],
     [10, 20, 9, 22],
@@ -63,13 +63,13 @@ describe('Gilded Rose - spécification', () => {
     [0, 50, -1, 0],
   ]);
 
-  verifierCas('Sulfuras', SULFURAS, [
+  verifyCases('Sulfuras', SULFURAS, [
     [10, 80, 10, 80],
     [0, 80, 0, 80],
     [-1, 80, -1, 80],
   ]);
 
-  verifierCas('Conjured (se dégrade deux fois plus vite)', CONJURED, [
+  verifyCases('Conjured (degrades twice as fast)', CONJURED, [
     [3, 6, 2, 4],
     [1, 6, 0, 4],
     [0, 6, -1, 2],
@@ -81,21 +81,21 @@ describe('Gilded Rose - spécification', () => {
     [0, 0, -1, 0],
   ]);
 
-  describe('les noms spéciaux sont comparés exactement', () => {
+  describe('special names are matched exactly', () => {
     ['aged brie', 'Aged Brie ', 'Sulfuras', 'Backstage passes', ''].forEach(name => {
-      it(`"${name}" est un article normal`, () => {
+      it(`"${name}" is a normal item`, () => {
         const [item] = new GildedRose([new Item(name, 5, 10)]).updateQuality();
         expect(item).to.include({ name, sellIn: 4, quality: 9 });
       });
     });
   });
 
-  describe('collection', () => {
-    it('est vide par défaut', () => {
+  describe('item collection', () => {
+    it('is empty by default', () => {
       expect(new GildedRose().updateQuality()).to.deep.equal([]);
     });
 
-    it('mute et retourne le même tableau et les mêmes objets', () => {
+    it('mutates and returns the same array and objects', () => {
       const item = new Item(NORMAL, 5, 10);
       const items = [item];
       const result = new GildedRose(items).updateQuality();
@@ -104,7 +104,7 @@ describe('Gilded Rose - spécification', () => {
       expect(item.quality).to.equal(9);
     });
 
-    it('met à jour chaque article indépendamment', () => {
+    it('updates each item independently', () => {
       const items = new GildedRose([
         new Item(NORMAL, 5, 10),
         new Item(BRIE, 5, 10),
