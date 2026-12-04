@@ -14,6 +14,8 @@ const MIN_QUALITY = 0;
 const MAX_QUALITY = 50;
 const QUALITY_STEP = 1;
 const DAY_STEP = 1;
+const CONJURED_PREFIX = 'Conjured';
+const CONJURED_DEGRADATION_FACTOR = 2;
 const SELL_BY_DATE = 0;
 const BACKSTAGE_FIRST_BONUS_THRESHOLD = 11;
 const BACKSTAGE_SECOND_BONUS_THRESHOLD = 6;
@@ -30,7 +32,7 @@ export class GildedRose {
       if (this.items[i].name != 'Aged Brie' && this.items[i].name != 'Backstage passes to a TAFKAL80ETC concert') {
         if (this.items[i].quality > MIN_QUALITY) {
           if (this.items[i].name != 'Sulfuras, Hand of Ragnaros') {
-            this.items[i].quality = this.items[i].quality - QUALITY_STEP
+            this.degrade(this.items[i])
           }
         }
       } else {
@@ -58,7 +60,7 @@ export class GildedRose {
           if (this.items[i].name != 'Backstage passes to a TAFKAL80ETC concert') {
             if (this.items[i].quality > MIN_QUALITY) {
               if (this.items[i].name != 'Sulfuras, Hand of Ragnaros') {
-                this.items[i].quality = this.items[i].quality - QUALITY_STEP
+                this.degrade(this.items[i])
               }
             }
           } else {
@@ -73,5 +75,11 @@ export class GildedRose {
     }
 
     return this.items;
+  }
+
+  private degrade(item: Item) {
+    const isConjured = item.name.indexOf(CONJURED_PREFIX) === 0;
+    const step = isConjured ? QUALITY_STEP * CONJURED_DEGRADATION_FACTOR : QUALITY_STEP;
+    item.quality = Math.max(MIN_QUALITY, item.quality - step);
   }
 }
