@@ -2,7 +2,8 @@ import { expect } from 'chai';
 import { describe, it } from 'mocha';
 import { Item, GildedRose } from '@/gilded-rose';
 
-// Tests de caractérisation : ils décrivent ce que le code FAIT, pas ce qu'il devrait faire.
+// Tests de spécification : ils décrivent ce que le code DOIT faire selon les exigences Gilded Rose.
+// Les qualités hors bornes (< 0, > 50, ou Sulfuras différent de 80) sont des états invalides non spécifiés.
 
 const BRIE = 'Aged Brie';
 const PASS = 'Backstage passes to a TAFKAL80ETC concert';
@@ -12,7 +13,7 @@ const CONJURED = 'Conjured Mana Cake';
 
 type Cas = [sellIn: number, quality: number, sellInApres: number, qualityApres: number];
 
-function figer(titre: string, name: string, cas: Cas[]) {
+function verifierCas(titre: string, name: string, cas: Cas[]) {
   describe(titre, () => {
     cas.forEach(([sellIn, quality, s, q]) => {
       it(`(sellIn ${sellIn}, quality ${quality}) -> (${s}, ${q})`, () => {
@@ -23,22 +24,19 @@ function figer(titre: string, name: string, cas: Cas[]) {
   });
 }
 
-describe('Gilded Rose - caractérisation', () => {
-  figer('article normal', NORMAL, [
+describe('Gilded Rose - spécification', () => {
+  verifierCas('article normal', NORMAL, [
     [10, 20, 9, 19],
     [1, 20, 0, 19],
     [0, 20, -1, 18],
     [-5, 20, -6, 18],
+    [10, 50, 9, 49],
     [10, 0, 9, 0],
     [0, 1, -1, 0],
     [0, 0, -1, 0],
-    [10, 80, 9, 79],   // pas de plafond appliqué
-    [0, 80, -1, 78],
-    [10, -5, 9, -5],   // une qualité négative reste telle quelle
-    [0, -5, -1, -5],
   ]);
 
-  figer('Aged Brie', BRIE, [
+  verifierCas('Aged Brie', BRIE, [
     [2, 0, 1, 1],
     [1, 10, 0, 11],
     [0, 10, -1, 12],
@@ -47,43 +45,40 @@ describe('Gilded Rose - caractérisation', () => {
     [5, 50, 4, 50],
     [0, 49, -1, 50],
     [0, 50, -1, 50],
-    [5, 80, 4, 80],    // au-dessus de 50 : ni augmenté ni ramené à 50
-    [0, 80, -1, 80],
-    [5, -5, 4, -4],
-    [0, -5, -1, -3],
   ]);
 
-  figer('Backstage passes', PASS, [
+  verifierCas('Backstage passes', PASS, [
     [15, 20, 14, 21],
-    [11, 20, 10, 21],  // frontière +1 / +2
+    [11, 20, 10, 21],
     [10, 20, 9, 22],
-    [6, 20, 5, 22],    // frontière +2 / +3
+    [6, 20, 5, 22],
     [5, 20, 4, 23],
     [1, 20, 0, 23],
-    [0, 20, -1, 0],    // concert passé
+    [0, 20, -1, 0],
     [-5, 20, -6, 0],
     [15, 50, 14, 50],
     [10, 49, 9, 50],
     [5, 48, 4, 50],
     [5, 49, 4, 50],
-    [5, 80, 4, 80],
-    [0, 80, -1, 0],
-    [15, -5, 14, -4],
-    [5, -5, 4, -2],
-    [0, -5, -1, 0],
+    [0, 50, -1, 0],
   ]);
 
-  figer('Sulfuras', SULFURAS, [
+  verifierCas('Sulfuras', SULFURAS, [
     [10, 80, 10, 80],
     [0, 80, 0, 80],
     [-1, 80, -1, 80],
-    [5, 10, 5, 10],    // la qualité n'est pas forcée à 80
-    [-1, -5, -1, -5],
   ]);
 
-  figer('Conjured (traité comme un article normal)', CONJURED, [
-    [3, 6, 2, 5],
-    [0, 6, -1, 4],
+  verifierCas('Conjured (se dégrade deux fois plus vite)', CONJURED, [
+    [3, 6, 2, 4],
+    [1, 6, 0, 4],
+    [0, 6, -1, 2],
+    [-5, 6, -6, 2],
+    [5, 50, 4, 48],
+    [5, 1, 4, 0],
+    [5, 0, 4, 0],
+    [0, 3, -1, 0],
+    [0, 0, -1, 0],
   ]);
 
   describe('les noms spéciaux sont comparés exactement', () => {
