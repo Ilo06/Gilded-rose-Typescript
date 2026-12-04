@@ -1,0 +1,500 @@
+foo | -2, -1 -> -3, -1
+foo | -2, 0 -> -3, 0
+foo | -2, 1 -> -3, 0
+foo | -2, 2 -> -3, 0
+foo | -2, 47 -> -3, 45
+foo | -2, 48 -> -3, 46
+foo | -2, 49 -> -3, 47
+foo | -2, 50 -> -3, 48
+foo | -2, 51 -> -3, 49
+foo | -2, 80 -> -3, 78
+foo | -1, -1 -> -2, -1
+foo | -1, 0 -> -2, 0
+foo | -1, 1 -> -2, 0
+foo | -1, 2 -> -2, 0
+foo | -1, 47 -> -2, 45
+foo | -1, 48 -> -2, 46
+foo | -1, 49 -> -2, 47
+foo | -1, 50 -> -2, 48
+foo | -1, 51 -> -2, 49
+foo | -1, 80 -> -2, 78
+foo | 0, -1 -> -1, -1
+foo | 0, 0 -> -1, 0
+foo | 0, 1 -> -1, 0
+foo | 0, 2 -> -1, 0
+foo | 0, 47 -> -1, 45
+foo | 0, 48 -> -1, 46
+foo | 0, 49 -> -1, 47
+foo | 0, 50 -> -1, 48
+foo | 0, 51 -> -1, 49
+foo | 0, 80 -> -1, 78
+foo | 1, -1 -> 0, -1
+foo | 1, 0 -> 0, 0
+foo | 1, 1 -> 0, 0
+foo | 1, 2 -> 0, 1
+foo | 1, 47 -> 0, 46
+foo | 1, 48 -> 0, 47
+foo | 1, 49 -> 0, 48
+foo | 1, 50 -> 0, 49
+foo | 1, 51 -> 0, 50
+foo | 1, 80 -> 0, 79
+foo | 5, -1 -> 4, -1
+foo | 5, 0 -> 4, 0
+foo | 5, 1 -> 4, 0
+foo | 5, 2 -> 4, 1
+foo | 5, 47 -> 4, 46
+foo | 5, 48 -> 4, 47
+foo | 5, 49 -> 4, 48
+foo | 5, 50 -> 4, 49
+foo | 5, 51 -> 4, 50
+foo | 5, 80 -> 4, 79
+foo | 6, -1 -> 5, -1
+foo | 6, 0 -> 5, 0
+foo | 6, 1 -> 5, 0
+foo | 6, 2 -> 5, 1
+foo | 6, 47 -> 5, 46
+foo | 6, 48 -> 5, 47
+foo | 6, 49 -> 5, 48
+foo | 6, 50 -> 5, 49
+foo | 6, 51 -> 5, 50
+foo | 6, 80 -> 5, 79
+foo | 7, -1 -> 6, -1
+foo | 7, 0 -> 6, 0
+foo | 7, 1 -> 6, 0
+foo | 7, 2 -> 6, 1
+foo | 7, 47 -> 6, 46
+foo | 7, 48 -> 6, 47
+foo | 7, 49 -> 6, 48
+foo | 7, 50 -> 6, 49
+foo | 7, 51 -> 6, 50
+foo | 7, 80 -> 6, 79
+foo | 10, -1 -> 9, -1
+foo | 10, 0 -> 9, 0
+foo | 10, 1 -> 9, 0
+foo | 10, 2 -> 9, 1
+foo | 10, 47 -> 9, 46
+foo | 10, 48 -> 9, 47
+foo | 10, 49 -> 9, 48
+foo | 10, 50 -> 9, 49
+foo | 10, 51 -> 9, 50
+foo | 10, 80 -> 9, 79
+foo | 11, -1 -> 10, -1
+foo | 11, 0 -> 10, 0
+foo | 11, 1 -> 10, 0
+foo | 11, 2 -> 10, 1
+foo | 11, 47 -> 10, 46
+foo | 11, 48 -> 10, 47
+foo | 11, 49 -> 10, 48
+foo | 11, 50 -> 10, 49
+foo | 11, 51 -> 10, 50
+foo | 11, 80 -> 10, 79
+foo | 12, -1 -> 11, -1
+foo | 12, 0 -> 11, 0
+foo | 12, 1 -> 11, 0
+foo | 12, 2 -> 11, 1
+foo | 12, 47 -> 11, 46
+foo | 12, 48 -> 11, 47
+foo | 12, 49 -> 11, 48
+foo | 12, 50 -> 11, 49
+foo | 12, 51 -> 11, 50
+foo | 12, 80 -> 11, 79
+Aged Brie | -2, -1 -> -3, 1
+Aged Brie | -2, 0 -> -3, 2
+Aged Brie | -2, 1 -> -3, 3
+Aged Brie | -2, 2 -> -3, 4
+Aged Brie | -2, 47 -> -3, 49
+Aged Brie | -2, 48 -> -3, 50
+Aged Brie | -2, 49 -> -3, 50
+Aged Brie | -2, 50 -> -3, 50
+Aged Brie | -2, 51 -> -3, 51
+Aged Brie | -2, 80 -> -3, 80
+Aged Brie | -1, -1 -> -2, 1
+Aged Brie | -1, 0 -> -2, 2
+Aged Brie | -1, 1 -> -2, 3
+Aged Brie | -1, 2 -> -2, 4
+Aged Brie | -1, 47 -> -2, 49
+Aged Brie | -1, 48 -> -2, 50
+Aged Brie | -1, 49 -> -2, 50
+Aged Brie | -1, 50 -> -2, 50
+Aged Brie | -1, 51 -> -2, 51
+Aged Brie | -1, 80 -> -2, 80
+Aged Brie | 0, -1 -> -1, 1
+Aged Brie | 0, 0 -> -1, 2
+Aged Brie | 0, 1 -> -1, 3
+Aged Brie | 0, 2 -> -1, 4
+Aged Brie | 0, 47 -> -1, 49
+Aged Brie | 0, 48 -> -1, 50
+Aged Brie | 0, 49 -> -1, 50
+Aged Brie | 0, 50 -> -1, 50
+Aged Brie | 0, 51 -> -1, 51
+Aged Brie | 0, 80 -> -1, 80
+Aged Brie | 1, -1 -> 0, 0
+Aged Brie | 1, 0 -> 0, 1
+Aged Brie | 1, 1 -> 0, 2
+Aged Brie | 1, 2 -> 0, 3
+Aged Brie | 1, 47 -> 0, 48
+Aged Brie | 1, 48 -> 0, 49
+Aged Brie | 1, 49 -> 0, 50
+Aged Brie | 1, 50 -> 0, 50
+Aged Brie | 1, 51 -> 0, 51
+Aged Brie | 1, 80 -> 0, 80
+Aged Brie | 5, -1 -> 4, 0
+Aged Brie | 5, 0 -> 4, 1
+Aged Brie | 5, 1 -> 4, 2
+Aged Brie | 5, 2 -> 4, 3
+Aged Brie | 5, 47 -> 4, 48
+Aged Brie | 5, 48 -> 4, 49
+Aged Brie | 5, 49 -> 4, 50
+Aged Brie | 5, 50 -> 4, 50
+Aged Brie | 5, 51 -> 4, 51
+Aged Brie | 5, 80 -> 4, 80
+Aged Brie | 6, -1 -> 5, 0
+Aged Brie | 6, 0 -> 5, 1
+Aged Brie | 6, 1 -> 5, 2
+Aged Brie | 6, 2 -> 5, 3
+Aged Brie | 6, 47 -> 5, 48
+Aged Brie | 6, 48 -> 5, 49
+Aged Brie | 6, 49 -> 5, 50
+Aged Brie | 6, 50 -> 5, 50
+Aged Brie | 6, 51 -> 5, 51
+Aged Brie | 6, 80 -> 5, 80
+Aged Brie | 7, -1 -> 6, 0
+Aged Brie | 7, 0 -> 6, 1
+Aged Brie | 7, 1 -> 6, 2
+Aged Brie | 7, 2 -> 6, 3
+Aged Brie | 7, 47 -> 6, 48
+Aged Brie | 7, 48 -> 6, 49
+Aged Brie | 7, 49 -> 6, 50
+Aged Brie | 7, 50 -> 6, 50
+Aged Brie | 7, 51 -> 6, 51
+Aged Brie | 7, 80 -> 6, 80
+Aged Brie | 10, -1 -> 9, 0
+Aged Brie | 10, 0 -> 9, 1
+Aged Brie | 10, 1 -> 9, 2
+Aged Brie | 10, 2 -> 9, 3
+Aged Brie | 10, 47 -> 9, 48
+Aged Brie | 10, 48 -> 9, 49
+Aged Brie | 10, 49 -> 9, 50
+Aged Brie | 10, 50 -> 9, 50
+Aged Brie | 10, 51 -> 9, 51
+Aged Brie | 10, 80 -> 9, 80
+Aged Brie | 11, -1 -> 10, 0
+Aged Brie | 11, 0 -> 10, 1
+Aged Brie | 11, 1 -> 10, 2
+Aged Brie | 11, 2 -> 10, 3
+Aged Brie | 11, 47 -> 10, 48
+Aged Brie | 11, 48 -> 10, 49
+Aged Brie | 11, 49 -> 10, 50
+Aged Brie | 11, 50 -> 10, 50
+Aged Brie | 11, 51 -> 10, 51
+Aged Brie | 11, 80 -> 10, 80
+Aged Brie | 12, -1 -> 11, 0
+Aged Brie | 12, 0 -> 11, 1
+Aged Brie | 12, 1 -> 11, 2
+Aged Brie | 12, 2 -> 11, 3
+Aged Brie | 12, 47 -> 11, 48
+Aged Brie | 12, 48 -> 11, 49
+Aged Brie | 12, 49 -> 11, 50
+Aged Brie | 12, 50 -> 11, 50
+Aged Brie | 12, 51 -> 11, 51
+Aged Brie | 12, 80 -> 11, 80
+Backstage passes to a TAFKAL80ETC concert | -2, -1 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 0 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 1 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 2 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 47 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 48 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 49 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 50 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 51 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -2, 80 -> -3, 0
+Backstage passes to a TAFKAL80ETC concert | -1, -1 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 0 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 1 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 2 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 47 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 48 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 49 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 50 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 51 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | -1, 80 -> -2, 0
+Backstage passes to a TAFKAL80ETC concert | 0, -1 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 0 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 1 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 2 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 47 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 48 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 49 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 50 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 51 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 0, 80 -> -1, 0
+Backstage passes to a TAFKAL80ETC concert | 1, -1 -> 0, 2
+Backstage passes to a TAFKAL80ETC concert | 1, 0 -> 0, 3
+Backstage passes to a TAFKAL80ETC concert | 1, 1 -> 0, 4
+Backstage passes to a TAFKAL80ETC concert | 1, 2 -> 0, 5
+Backstage passes to a TAFKAL80ETC concert | 1, 47 -> 0, 50
+Backstage passes to a TAFKAL80ETC concert | 1, 48 -> 0, 50
+Backstage passes to a TAFKAL80ETC concert | 1, 49 -> 0, 50
+Backstage passes to a TAFKAL80ETC concert | 1, 50 -> 0, 50
+Backstage passes to a TAFKAL80ETC concert | 1, 51 -> 0, 51
+Backstage passes to a TAFKAL80ETC concert | 1, 80 -> 0, 80
+Backstage passes to a TAFKAL80ETC concert | 5, -1 -> 4, 2
+Backstage passes to a TAFKAL80ETC concert | 5, 0 -> 4, 3
+Backstage passes to a TAFKAL80ETC concert | 5, 1 -> 4, 4
+Backstage passes to a TAFKAL80ETC concert | 5, 2 -> 4, 5
+Backstage passes to a TAFKAL80ETC concert | 5, 47 -> 4, 50
+Backstage passes to a TAFKAL80ETC concert | 5, 48 -> 4, 50
+Backstage passes to a TAFKAL80ETC concert | 5, 49 -> 4, 50
+Backstage passes to a TAFKAL80ETC concert | 5, 50 -> 4, 50
+Backstage passes to a TAFKAL80ETC concert | 5, 51 -> 4, 51
+Backstage passes to a TAFKAL80ETC concert | 5, 80 -> 4, 80
+Backstage passes to a TAFKAL80ETC concert | 6, -1 -> 5, 1
+Backstage passes to a TAFKAL80ETC concert | 6, 0 -> 5, 2
+Backstage passes to a TAFKAL80ETC concert | 6, 1 -> 5, 3
+Backstage passes to a TAFKAL80ETC concert | 6, 2 -> 5, 4
+Backstage passes to a TAFKAL80ETC concert | 6, 47 -> 5, 49
+Backstage passes to a TAFKAL80ETC concert | 6, 48 -> 5, 50
+Backstage passes to a TAFKAL80ETC concert | 6, 49 -> 5, 50
+Backstage passes to a TAFKAL80ETC concert | 6, 50 -> 5, 50
+Backstage passes to a TAFKAL80ETC concert | 6, 51 -> 5, 51
+Backstage passes to a TAFKAL80ETC concert | 6, 80 -> 5, 80
+Backstage passes to a TAFKAL80ETC concert | 7, -1 -> 6, 1
+Backstage passes to a TAFKAL80ETC concert | 7, 0 -> 6, 2
+Backstage passes to a TAFKAL80ETC concert | 7, 1 -> 6, 3
+Backstage passes to a TAFKAL80ETC concert | 7, 2 -> 6, 4
+Backstage passes to a TAFKAL80ETC concert | 7, 47 -> 6, 49
+Backstage passes to a TAFKAL80ETC concert | 7, 48 -> 6, 50
+Backstage passes to a TAFKAL80ETC concert | 7, 49 -> 6, 50
+Backstage passes to a TAFKAL80ETC concert | 7, 50 -> 6, 50
+Backstage passes to a TAFKAL80ETC concert | 7, 51 -> 6, 51
+Backstage passes to a TAFKAL80ETC concert | 7, 80 -> 6, 80
+Backstage passes to a TAFKAL80ETC concert | 10, -1 -> 9, 1
+Backstage passes to a TAFKAL80ETC concert | 10, 0 -> 9, 2
+Backstage passes to a TAFKAL80ETC concert | 10, 1 -> 9, 3
+Backstage passes to a TAFKAL80ETC concert | 10, 2 -> 9, 4
+Backstage passes to a TAFKAL80ETC concert | 10, 47 -> 9, 49
+Backstage passes to a TAFKAL80ETC concert | 10, 48 -> 9, 50
+Backstage passes to a TAFKAL80ETC concert | 10, 49 -> 9, 50
+Backstage passes to a TAFKAL80ETC concert | 10, 50 -> 9, 50
+Backstage passes to a TAFKAL80ETC concert | 10, 51 -> 9, 51
+Backstage passes to a TAFKAL80ETC concert | 10, 80 -> 9, 80
+Backstage passes to a TAFKAL80ETC concert | 11, -1 -> 10, 0
+Backstage passes to a TAFKAL80ETC concert | 11, 0 -> 10, 1
+Backstage passes to a TAFKAL80ETC concert | 11, 1 -> 10, 2
+Backstage passes to a TAFKAL80ETC concert | 11, 2 -> 10, 3
+Backstage passes to a TAFKAL80ETC concert | 11, 47 -> 10, 48
+Backstage passes to a TAFKAL80ETC concert | 11, 48 -> 10, 49
+Backstage passes to a TAFKAL80ETC concert | 11, 49 -> 10, 50
+Backstage passes to a TAFKAL80ETC concert | 11, 50 -> 10, 50
+Backstage passes to a TAFKAL80ETC concert | 11, 51 -> 10, 51
+Backstage passes to a TAFKAL80ETC concert | 11, 80 -> 10, 80
+Backstage passes to a TAFKAL80ETC concert | 12, -1 -> 11, 0
+Backstage passes to a TAFKAL80ETC concert | 12, 0 -> 11, 1
+Backstage passes to a TAFKAL80ETC concert | 12, 1 -> 11, 2
+Backstage passes to a TAFKAL80ETC concert | 12, 2 -> 11, 3
+Backstage passes to a TAFKAL80ETC concert | 12, 47 -> 11, 48
+Backstage passes to a TAFKAL80ETC concert | 12, 48 -> 11, 49
+Backstage passes to a TAFKAL80ETC concert | 12, 49 -> 11, 50
+Backstage passes to a TAFKAL80ETC concert | 12, 50 -> 11, 50
+Backstage passes to a TAFKAL80ETC concert | 12, 51 -> 11, 51
+Backstage passes to a TAFKAL80ETC concert | 12, 80 -> 11, 80
+Sulfuras, Hand of Ragnaros | -2, -1 -> -2, -1
+Sulfuras, Hand of Ragnaros | -2, 0 -> -2, 0
+Sulfuras, Hand of Ragnaros | -2, 1 -> -2, 1
+Sulfuras, Hand of Ragnaros | -2, 2 -> -2, 2
+Sulfuras, Hand of Ragnaros | -2, 47 -> -2, 47
+Sulfuras, Hand of Ragnaros | -2, 48 -> -2, 48
+Sulfuras, Hand of Ragnaros | -2, 49 -> -2, 49
+Sulfuras, Hand of Ragnaros | -2, 50 -> -2, 50
+Sulfuras, Hand of Ragnaros | -2, 51 -> -2, 51
+Sulfuras, Hand of Ragnaros | -2, 80 -> -2, 80
+Sulfuras, Hand of Ragnaros | -1, -1 -> -1, -1
+Sulfuras, Hand of Ragnaros | -1, 0 -> -1, 0
+Sulfuras, Hand of Ragnaros | -1, 1 -> -1, 1
+Sulfuras, Hand of Ragnaros | -1, 2 -> -1, 2
+Sulfuras, Hand of Ragnaros | -1, 47 -> -1, 47
+Sulfuras, Hand of Ragnaros | -1, 48 -> -1, 48
+Sulfuras, Hand of Ragnaros | -1, 49 -> -1, 49
+Sulfuras, Hand of Ragnaros | -1, 50 -> -1, 50
+Sulfuras, Hand of Ragnaros | -1, 51 -> -1, 51
+Sulfuras, Hand of Ragnaros | -1, 80 -> -1, 80
+Sulfuras, Hand of Ragnaros | 0, -1 -> 0, -1
+Sulfuras, Hand of Ragnaros | 0, 0 -> 0, 0
+Sulfuras, Hand of Ragnaros | 0, 1 -> 0, 1
+Sulfuras, Hand of Ragnaros | 0, 2 -> 0, 2
+Sulfuras, Hand of Ragnaros | 0, 47 -> 0, 47
+Sulfuras, Hand of Ragnaros | 0, 48 -> 0, 48
+Sulfuras, Hand of Ragnaros | 0, 49 -> 0, 49
+Sulfuras, Hand of Ragnaros | 0, 50 -> 0, 50
+Sulfuras, Hand of Ragnaros | 0, 51 -> 0, 51
+Sulfuras, Hand of Ragnaros | 0, 80 -> 0, 80
+Sulfuras, Hand of Ragnaros | 1, -1 -> 1, -1
+Sulfuras, Hand of Ragnaros | 1, 0 -> 1, 0
+Sulfuras, Hand of Ragnaros | 1, 1 -> 1, 1
+Sulfuras, Hand of Ragnaros | 1, 2 -> 1, 2
+Sulfuras, Hand of Ragnaros | 1, 47 -> 1, 47
+Sulfuras, Hand of Ragnaros | 1, 48 -> 1, 48
+Sulfuras, Hand of Ragnaros | 1, 49 -> 1, 49
+Sulfuras, Hand of Ragnaros | 1, 50 -> 1, 50
+Sulfuras, Hand of Ragnaros | 1, 51 -> 1, 51
+Sulfuras, Hand of Ragnaros | 1, 80 -> 1, 80
+Sulfuras, Hand of Ragnaros | 5, -1 -> 5, -1
+Sulfuras, Hand of Ragnaros | 5, 0 -> 5, 0
+Sulfuras, Hand of Ragnaros | 5, 1 -> 5, 1
+Sulfuras, Hand of Ragnaros | 5, 2 -> 5, 2
+Sulfuras, Hand of Ragnaros | 5, 47 -> 5, 47
+Sulfuras, Hand of Ragnaros | 5, 48 -> 5, 48
+Sulfuras, Hand of Ragnaros | 5, 49 -> 5, 49
+Sulfuras, Hand of Ragnaros | 5, 50 -> 5, 50
+Sulfuras, Hand of Ragnaros | 5, 51 -> 5, 51
+Sulfuras, Hand of Ragnaros | 5, 80 -> 5, 80
+Sulfuras, Hand of Ragnaros | 6, -1 -> 6, -1
+Sulfuras, Hand of Ragnaros | 6, 0 -> 6, 0
+Sulfuras, Hand of Ragnaros | 6, 1 -> 6, 1
+Sulfuras, Hand of Ragnaros | 6, 2 -> 6, 2
+Sulfuras, Hand of Ragnaros | 6, 47 -> 6, 47
+Sulfuras, Hand of Ragnaros | 6, 48 -> 6, 48
+Sulfuras, Hand of Ragnaros | 6, 49 -> 6, 49
+Sulfuras, Hand of Ragnaros | 6, 50 -> 6, 50
+Sulfuras, Hand of Ragnaros | 6, 51 -> 6, 51
+Sulfuras, Hand of Ragnaros | 6, 80 -> 6, 80
+Sulfuras, Hand of Ragnaros | 7, -1 -> 7, -1
+Sulfuras, Hand of Ragnaros | 7, 0 -> 7, 0
+Sulfuras, Hand of Ragnaros | 7, 1 -> 7, 1
+Sulfuras, Hand of Ragnaros | 7, 2 -> 7, 2
+Sulfuras, Hand of Ragnaros | 7, 47 -> 7, 47
+Sulfuras, Hand of Ragnaros | 7, 48 -> 7, 48
+Sulfuras, Hand of Ragnaros | 7, 49 -> 7, 49
+Sulfuras, Hand of Ragnaros | 7, 50 -> 7, 50
+Sulfuras, Hand of Ragnaros | 7, 51 -> 7, 51
+Sulfuras, Hand of Ragnaros | 7, 80 -> 7, 80
+Sulfuras, Hand of Ragnaros | 10, -1 -> 10, -1
+Sulfuras, Hand of Ragnaros | 10, 0 -> 10, 0
+Sulfuras, Hand of Ragnaros | 10, 1 -> 10, 1
+Sulfuras, Hand of Ragnaros | 10, 2 -> 10, 2
+Sulfuras, Hand of Ragnaros | 10, 47 -> 10, 47
+Sulfuras, Hand of Ragnaros | 10, 48 -> 10, 48
+Sulfuras, Hand of Ragnaros | 10, 49 -> 10, 49
+Sulfuras, Hand of Ragnaros | 10, 50 -> 10, 50
+Sulfuras, Hand of Ragnaros | 10, 51 -> 10, 51
+Sulfuras, Hand of Ragnaros | 10, 80 -> 10, 80
+Sulfuras, Hand of Ragnaros | 11, -1 -> 11, -1
+Sulfuras, Hand of Ragnaros | 11, 0 -> 11, 0
+Sulfuras, Hand of Ragnaros | 11, 1 -> 11, 1
+Sulfuras, Hand of Ragnaros | 11, 2 -> 11, 2
+Sulfuras, Hand of Ragnaros | 11, 47 -> 11, 47
+Sulfuras, Hand of Ragnaros | 11, 48 -> 11, 48
+Sulfuras, Hand of Ragnaros | 11, 49 -> 11, 49
+Sulfuras, Hand of Ragnaros | 11, 50 -> 11, 50
+Sulfuras, Hand of Ragnaros | 11, 51 -> 11, 51
+Sulfuras, Hand of Ragnaros | 11, 80 -> 11, 80
+Sulfuras, Hand of Ragnaros | 12, -1 -> 12, -1
+Sulfuras, Hand of Ragnaros | 12, 0 -> 12, 0
+Sulfuras, Hand of Ragnaros | 12, 1 -> 12, 1
+Sulfuras, Hand of Ragnaros | 12, 2 -> 12, 2
+Sulfuras, Hand of Ragnaros | 12, 47 -> 12, 47
+Sulfuras, Hand of Ragnaros | 12, 48 -> 12, 48
+Sulfuras, Hand of Ragnaros | 12, 49 -> 12, 49
+Sulfuras, Hand of Ragnaros | 12, 50 -> 12, 50
+Sulfuras, Hand of Ragnaros | 12, 51 -> 12, 51
+Sulfuras, Hand of Ragnaros | 12, 80 -> 12, 80
+Conjured Mana Cake | -2, -1 -> -3, -1
+Conjured Mana Cake | -2, 0 -> -3, 0
+Conjured Mana Cake | -2, 1 -> -3, 0
+Conjured Mana Cake | -2, 2 -> -3, 0
+Conjured Mana Cake | -2, 47 -> -3, 45
+Conjured Mana Cake | -2, 48 -> -3, 46
+Conjured Mana Cake | -2, 49 -> -3, 47
+Conjured Mana Cake | -2, 50 -> -3, 48
+Conjured Mana Cake | -2, 51 -> -3, 49
+Conjured Mana Cake | -2, 80 -> -3, 78
+Conjured Mana Cake | -1, -1 -> -2, -1
+Conjured Mana Cake | -1, 0 -> -2, 0
+Conjured Mana Cake | -1, 1 -> -2, 0
+Conjured Mana Cake | -1, 2 -> -2, 0
+Conjured Mana Cake | -1, 47 -> -2, 45
+Conjured Mana Cake | -1, 48 -> -2, 46
+Conjured Mana Cake | -1, 49 -> -2, 47
+Conjured Mana Cake | -1, 50 -> -2, 48
+Conjured Mana Cake | -1, 51 -> -2, 49
+Conjured Mana Cake | -1, 80 -> -2, 78
+Conjured Mana Cake | 0, -1 -> -1, -1
+Conjured Mana Cake | 0, 0 -> -1, 0
+Conjured Mana Cake | 0, 1 -> -1, 0
+Conjured Mana Cake | 0, 2 -> -1, 0
+Conjured Mana Cake | 0, 47 -> -1, 45
+Conjured Mana Cake | 0, 48 -> -1, 46
+Conjured Mana Cake | 0, 49 -> -1, 47
+Conjured Mana Cake | 0, 50 -> -1, 48
+Conjured Mana Cake | 0, 51 -> -1, 49
+Conjured Mana Cake | 0, 80 -> -1, 78
+Conjured Mana Cake | 1, -1 -> 0, -1
+Conjured Mana Cake | 1, 0 -> 0, 0
+Conjured Mana Cake | 1, 1 -> 0, 0
+Conjured Mana Cake | 1, 2 -> 0, 1
+Conjured Mana Cake | 1, 47 -> 0, 46
+Conjured Mana Cake | 1, 48 -> 0, 47
+Conjured Mana Cake | 1, 49 -> 0, 48
+Conjured Mana Cake | 1, 50 -> 0, 49
+Conjured Mana Cake | 1, 51 -> 0, 50
+Conjured Mana Cake | 1, 80 -> 0, 79
+Conjured Mana Cake | 5, -1 -> 4, -1
+Conjured Mana Cake | 5, 0 -> 4, 0
+Conjured Mana Cake | 5, 1 -> 4, 0
+Conjured Mana Cake | 5, 2 -> 4, 1
+Conjured Mana Cake | 5, 47 -> 4, 46
+Conjured Mana Cake | 5, 48 -> 4, 47
+Conjured Mana Cake | 5, 49 -> 4, 48
+Conjured Mana Cake | 5, 50 -> 4, 49
+Conjured Mana Cake | 5, 51 -> 4, 50
+Conjured Mana Cake | 5, 80 -> 4, 79
+Conjured Mana Cake | 6, -1 -> 5, -1
+Conjured Mana Cake | 6, 0 -> 5, 0
+Conjured Mana Cake | 6, 1 -> 5, 0
+Conjured Mana Cake | 6, 2 -> 5, 1
+Conjured Mana Cake | 6, 47 -> 5, 46
+Conjured Mana Cake | 6, 48 -> 5, 47
+Conjured Mana Cake | 6, 49 -> 5, 48
+Conjured Mana Cake | 6, 50 -> 5, 49
+Conjured Mana Cake | 6, 51 -> 5, 50
+Conjured Mana Cake | 6, 80 -> 5, 79
+Conjured Mana Cake | 7, -1 -> 6, -1
+Conjured Mana Cake | 7, 0 -> 6, 0
+Conjured Mana Cake | 7, 1 -> 6, 0
+Conjured Mana Cake | 7, 2 -> 6, 1
+Conjured Mana Cake | 7, 47 -> 6, 46
+Conjured Mana Cake | 7, 48 -> 6, 47
+Conjured Mana Cake | 7, 49 -> 6, 48
+Conjured Mana Cake | 7, 50 -> 6, 49
+Conjured Mana Cake | 7, 51 -> 6, 50
+Conjured Mana Cake | 7, 80 -> 6, 79
+Conjured Mana Cake | 10, -1 -> 9, -1
+Conjured Mana Cake | 10, 0 -> 9, 0
+Conjured Mana Cake | 10, 1 -> 9, 0
+Conjured Mana Cake | 10, 2 -> 9, 1
+Conjured Mana Cake | 10, 47 -> 9, 46
+Conjured Mana Cake | 10, 48 -> 9, 47
+Conjured Mana Cake | 10, 49 -> 9, 48
+Conjured Mana Cake | 10, 50 -> 9, 49
+Conjured Mana Cake | 10, 51 -> 9, 50
+Conjured Mana Cake | 10, 80 -> 9, 79
+Conjured Mana Cake | 11, -1 -> 10, -1
+Conjured Mana Cake | 11, 0 -> 10, 0
+Conjured Mana Cake | 11, 1 -> 10, 0
+Conjured Mana Cake | 11, 2 -> 10, 1
+Conjured Mana Cake | 11, 47 -> 10, 46
+Conjured Mana Cake | 11, 48 -> 10, 47
+Conjured Mana Cake | 11, 49 -> 10, 48
+Conjured Mana Cake | 11, 50 -> 10, 49
+Conjured Mana Cake | 11, 51 -> 10, 50
+Conjured Mana Cake | 11, 80 -> 10, 79
+Conjured Mana Cake | 12, -1 -> 11, -1
+Conjured Mana Cake | 12, 0 -> 11, 0
+Conjured Mana Cake | 12, 1 -> 11, 0
+Conjured Mana Cake | 12, 2 -> 11, 1
+Conjured Mana Cake | 12, 47 -> 11, 46
+Conjured Mana Cake | 12, 48 -> 11, 47
+Conjured Mana Cake | 12, 49 -> 11, 48
+Conjured Mana Cake | 12, 50 -> 11, 49
+Conjured Mana Cake | 12, 51 -> 11, 50
+Conjured Mana Cake | 12, 80 -> 11, 79
